@@ -1,92 +1,37 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mahnoor Fashion</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#111;color:#fff;text-align:center}
-h1{color:#d4af37;font-family:Georgia,serif;margin:18px 0 4px}
-.sub{color:#ddd;margin:0 0 14px}
-.box{background:#1c1c1c;border:2px solid #d4af37;border-radius:18px;margin:12px;padding:16px}
-canvas{max-width:92vw;height:auto}
-button{background:#d4af37;color:#000;border:0;border-radius:30px;padding:14px 44px;font-size:20px;font-weight:bold}
-#result{font-size:24px;font-weight:bold;color:#d4af37;min-height:34px;margin:12px}
-.profile{background:#fff;color:#000;margin-top:18px;padding:20px 14px 30px}
-.logo{width:170px;height:170px;border-radius:50%;object-fit:cover;border:5px solid #d4af37;background:#000}
-.profile h2{margin:10px 0 2px;font-size:32px}
-.gray{color:#666}.bio{margin:14px 0}
-.btns{display:flex;gap:10px}.btns div{flex:1;padding:13px;border-radius:10px;font-weight:bold}
-.follow{background:#1877f2;color:#fff}.msg{background:#e4e6eb}
-.photos{text-align:left;font-size:24px;font-weight:bold;margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.dress{height:150px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;text-align:center}
+#cover{width:100%;height:220px;object-fit:cover;display:block;background:#222}
+#logo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #d4af37;margin-top:-65px;position:relative;background:#000}
+h1{color:#d4af37;font-size:34px;margin:12px 0 4px;letter-spacing:1px}
+p{color:#ccc;margin-bottom:20px}
+#wheel{width:300px;height:300px;border-radius:50%;margin:10px auto;border:8px solid #d4af37;position:relative;transition:transform 5s cubic-bezier(.1,.8,.1,1);background:conic-gradient(#d4af37 0 45deg,#111 45deg 90deg,#d4af37 90deg 135deg,#111 135deg 180deg,#d4af37 180deg 225deg,#111 225deg 270deg,#d4af37 270deg 315deg,#111 315deg 360deg)}
+#wheel span{position:absolute;left:50%;top:50%;font-weight:bold;font-size:14px;transform-origin:0 0}
+button{background:#d4af37;color:#000;border:0;padding:15px 45px;font-size:20px;font-weight:bold;border-radius:30px;margin:20px}
+#result{font-size:22px;color:#d4af37;font-weight:bold;min-height:30px;padding:0 15px 30px}
+.arrow{font-size:34px;color:#d4af37}
 </style></head><body>
-<h1>Mahnoor</h1><p class="sub">SPIN করে অফার জিতুন 🎁</p>
-<div class="box">
-<canvas id="wheel" width="340" height="340"></canvas>
+<img id="cover" alt="">
+<img id="logo" alt="">
+<h1>Mahnoor Fashion</h1>
+<p>Spin & Win Discount</p>
+<div class="arrow">▼</div>
+<div id="wheel"></div>
+<button onclick="spin()">SPIN</button>
 <div id="result"></div>
-<button id="spin">SPIN</button>
-</div>
-<div class="profile">
-<img class="logo" id="logo" alt="Mahnoor Fashion">
-<h2>Mahnoor Fashion</h2>
-<div class="gray">Women's clothing store</div>
-<p><b>15K followers · 25 following</b></p>
-<p class="bio">✨ MAHNOOR FASHION | মাহনুর ফ্যাশন<br>✅ রুচিশীল ফ্যাশন...</p>
-<div class="btns"><div class="follow">Follow</div><div class="msg">Message</div></div>
-<div class="photos">Photos</div>
-<div class="grid" id="grid"></div>
-</div>
 <script>
-const prizes=["4% OFF","Premium Mehndi Free","6% OFF","Lipstick Free","8% OFF","Delivery Free","4% OFF","Premium Mehndi Free","Mascara Free","Hair Band Free","Bracelet Free","Ladies Sunglass Free","City Gold Chain Free"];
-// 12 ঘর: উপরের তালিকা থেকে City Gold Chain খুব কম আসবে
-const seg=["4% OFF","Premium Mehndi","6% OFF","Lipstick Free","8% OFF","Delivery Free","4% OFF","Premium Mehndi","Mascara Free","Hair Band Free","Bracelet Free","Ladies Sunglass"];
-const c=document.getElementById('wheel'),x=c.getContext('2d');
-let angle=0,spinning=false;
-function draw(){
- x.clearRect(0,0,340,340);
- for(let i=0;i<12;i++){
-  const a=angle+i*Math.PI/6;
-  x.beginPath();x.moveTo(170,170);
-  x.arc(170,170,165,a,a+Math.PI/6);x.closePath();
-  x.fillStyle=i%2?"#d4af37":"#000";x.fill();
-  x.strokeStyle="#d4af37";x.stroke();
-  x.save();x.translate(170,170);x.rotate(a+Math.PI/12);
-  x.fillStyle=i%2?"#000":"#d4af37";x.font="bold 12px Arial";
-  x.textAlign="right";x.fillText(seg[i],158,4);x.restore();
- }
- x.beginPath();x.arc(170,170,42,0,7);x.fillStyle="#000";x.fill();
- x.strokeStyle="#d4af37";x.lineWidth=3;x.stroke();
- x.fillStyle="#d4af37";x.font="bold 15px Arial";x.textAlign="center";
- x.fillText("SPIN",170,176);
- x.beginPath();x.moveTo(155,0);x.lineTo(185,0);x.lineTo(170,24);
- x.fillStyle="#d4af37";x.fill();
-}
-draw();
-document.getElementById('spin').onclick=()=>{
- if(spinning)return;spinning=true;
- document.getElementById('result').textContent="";
- const rare=Math.random()<0.01;
- const idx=Math.floor(Math.random()*12);
- const target=-Math.PI/2-(idx*Math.PI/6)-Math.PI/12;
- const start=angle%(Math.PI*2);
- const end=target+Math.PI*2*8;
- const t0=performance.now();
- function anim(t){
-  const p=Math.min((t-t0)/4500,1),e=1-Math.pow(1-p,3);
-  angle=start+(end-start)*e;draw();
-  if(p<1)requestAnimationFrame(anim);
-  else{spinning=false;
-   document.getElementById('result').textContent="🎉 "+(rare?"City Gold Chain Free":seg[idx]);}
- }
- requestAnimationFrame(anim);
-};
-const colors=["#a66","#5a8","#86a","#b90","#59a","#a55"];
-document.getElementById('grid').innerHTML=colors.map(v=>
- `<div class="dress" style="background:${v}">DRESS</div>`).join('');
-const owner=location.hostname.split('.')[0];
-fetch(`https://api.github.com/repos/${owner}/${owner}.github.io/contents/`)
+const prizes=["10% OFF","5% OFF","15% OFF","Free Delivery","20% OFF","5% OFF","10% OFF","Try Again"];
+const wheel=document.getElementById('wheel');
+prizes.forEach((t,i)=>{let s=document.createElement('span');s.textContent=t;s.style.color=i%2?'#d4af37':'#000';s.style.transform=`rotate(${i*45+22}deg) translate(62px,-8px)`;wheel.appendChild(s)});
+let deg=0,busy=false;
+function spin(){if(busy)return;busy=true;let i=Math.floor(Math.random()*8);deg+=360*6+(360-(i*45+22))-(deg%360);wheel.style.transform=`rotate(${deg}deg)`;document.getElementById('result').textContent='';setTimeout(()=>{document.getElementById('result').textContent='🎉 You got: '+prizes[i];busy=false},5200)}
+fetch('https://api.github.com/repos/mahnoorfashion/mahnoorfashion.github.io/contents/')
 .then(r=>r.json()).then(files=>{
- const img=files.find(f=>/\.(png|jpe?g|webp)$/i.test(f.name));
- if(img)document.getElementById('logo').src=img.download_url;
+let imgs=files.filter(f=>/\.(png|jpe?g|webp)$/i.test(f.name));
+imgs.forEach(f=>{let im=new Image();im.onload=()=>{if(im.naturalWidth>im.naturalHeight*1.2){document.getElementById('cover').src=f.download_url}else{document.getElementById('logo').src=f.download_url}};im.src=f.download_url});
 });
 </script></body></html>
