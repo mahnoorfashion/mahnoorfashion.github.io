@@ -4,34 +4,32 @@
 <title>Mahnoor Fashion</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;text-align:center}
-#cover{width:100%;height:220px;object-fit:cover;display:block;background:#222}
-#logo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #d4af37;margin-top:-65px;position:relative;background:#000}
-h1{color:#d4af37;font-size:34px;margin:12px 0 4px;letter-spacing:1px}
-p{color:#ccc;margin-bottom:20px}
-#wheel{width:300px;height:300px;border-radius:50%;margin:10px auto;border:8px solid #d4af37;position:relative;transition:transform 5s cubic-bezier(.1,.8,.1,1);background:conic-gradient(#d4af37 0 45deg,#111 45deg 90deg,#d4af37 90deg 135deg,#111 135deg 180deg,#d4af37 180deg 225deg,#111 225deg 270deg,#d4af37 270deg 315deg,#111 315deg 360deg)}
-#wheel span{position:absolute;left:50%;top:50%;font-weight:bold;font-size:14px;transform-origin:0 0}
-button{background:#d4af37;color:#000;border:0;padding:15px 45px;font-size:20px;font-weight:bold;border-radius:30px;margin:20px}
-#result{font-size:22px;color:#d4af37;font-weight:bold;min-height:30px;padding:0 15px 30px}
+body{background:#0a0a0a;color:#fff;text-align:center;padding:25px 15px}
+#logo{width:140px!important;height:140px!important;border-radius:50%;object-fit:cover;border:4px solid #d4af37;background:#000}
+h1{color:#d4af37;font-size:34px;margin:14px 0 4px}
+p{color:#ccc;margin-bottom:18px}
 .arrow{font-size:34px;color:#d4af37}
+#wheel{width:300px;height:300px;border-radius:50%;margin:5px auto;border:8px solid #d4af37;position:relative;transition:transform 5s cubic-bezier(.1,.8,.1,1);background:conic-gradient(#d4af37 0 45deg,#111 45deg 90deg,#d4af37 90deg 135deg,#111 135deg 180deg,#d4af37 180deg 225deg,#111 225deg 270deg,#d4af37 270deg 315deg,#111 315deg 360deg)}
+#wheel span{position:absolute;left:50%;top:50%;font-weight:bold;font-size:13px;transform-origin:0 0;white-space:nowrap}
+button{background:#d4af37;color:#000;border:0;padding:15px 50px;font-size:20px;font-weight:bold;border-radius:30px;margin:20px}
+#result{font-size:22px;color:#d4af37;font-weight:bold;min-height:30px}
 </style></head><body>
-<img id="cover" alt="">
 <img id="logo" alt="">
 <h1>Mahnoor Fashion</h1>
-<p>Spin & Win Discount</p>
+<p>Spin &amp; Win Discount</p>
 <div class="arrow">▼</div>
 <div id="wheel"></div>
 <button onclick="spin()">SPIN</button>
 <div id="result"></div>
 <script>
-const prizes=["10% OFF","5% OFF","15% OFF","Free Delivery","20% OFF","5% OFF","10% OFF","Try Again"];
+const prizes=["4% OFF","6% OFF","8% OFF","10% OFF","Lipstick Free","Premium Mehndi","Delivery Free","Try Again"];
 const wheel=document.getElementById('wheel');
-prizes.forEach((t,i)=>{let s=document.createElement('span');s.textContent=t;s.style.color=i%2?'#d4af37':'#000';s.style.transform=`rotate(${i*45+22}deg) translate(62px,-8px)`;wheel.appendChild(s)});
+prizes.forEach((t,i)=>{let s=document.createElement('span');s.textContent=t;s.style.color=i%2?'#d4af37':'#000';s.style.transform='rotate('+(i*45+22)+'deg) translate(58px,-8px)';wheel.appendChild(s)});
 let deg=0,busy=false;
-function spin(){if(busy)return;busy=true;let i=Math.floor(Math.random()*8);deg+=360*6+(360-(i*45+22))-(deg%360);wheel.style.transform=`rotate(${deg}deg)`;document.getElementById('result').textContent='';setTimeout(()=>{document.getElementById('result').textContent='🎉 You got: '+prizes[i];busy=false},5200)}
-fetch('https://api.github.com/repos/mahnoorfashion/mahnoorfashion.github.io/contents/')
-.then(r=>r.json()).then(files=>{
+function spin(){if(busy)return;busy=true;let i=Math.floor(Math.random()*8);deg+=2160+(360-(i*45+22))-(deg%360);wheel.style.transform='rotate('+deg+'deg)';document.getElementById('result').textContent='';setTimeout(()=>{document.getElementById('result').textContent='🎉 You got: '+prizes[i];busy=false},5200)}
+fetch('https://api.github.com/repos/mahnoorfashion/mahnoorfashion.github.io/contents/').then(r=>r.json()).then(files=>{
 let imgs=files.filter(f=>/\.(png|jpe?g|webp)$/i.test(f.name));
-imgs.forEach(f=>{let im=new Image();im.onload=()=>{if(im.naturalWidth>im.naturalHeight*1.2){document.getElementById('cover').src=f.download_url}else{document.getElementById('logo').src=f.download_url}};im.src=f.download_url});
+let best=null,bestScore=999;
+imgs.forEach(f=>{let im=new Image();im.onload=()=>{let score=Math.abs(Math.log(im.naturalWidth/im.naturalHeight));if(score<bestScore){bestScore=score;best=f;document.getElementById('logo').src=f.download_url}};im.src=f.download_url});
 });
 </script></body></html>
