@@ -39,7 +39,9 @@ const colors=["#f4a261","#5bc0de","#f4a7b9","#f2846b","#f39c4a","#e9c46a","#7bc9
 const wheel=document.getElementById('wheel');
 wheel.style.background='conic-gradient('+prizes.map((t,i)=>colors[i]+' '+(i*30)+'deg '+((i+1)*30)+'deg').join(',')+')';
 prizes.forEach((t,i)=>{let s=document.createElement('span');s.textContent=t;s.style.transform='rotate('+(i*30+15-90)+'deg) translate(70px,-6px)';wheel.appendChild(s)});
-if(location.search.includes('new=order'))localStorage.removeItem('mahnoor_offer_i');let code=new URLSearchParams(location.search).get('new');let used=JSON.parse(localStorage.getItem('mahnoor_used')||'[]');if(code&&code!='order'&&!used.includes(code)){used.push(code);localStorage.setItem('mahnoor_used',JSON.stringify(used));localStorage.removeItem('mahnoor_offer_i')}
+let code=new URLSearchParams(location.search).get('new');
+let used=JSON.parse(localStorage.getItem('mahnoor_used')||'[]');
+if(code&&!used.includes(code)){used.push(code);localStorage.setItem('mahnoor_used',JSON.stringify(used));localStorage.removeItem('mahnoor_offer_i')}
 let deg=0,busy=false;
 function showOffer(i){deg=(360-(i*30+15))%360;wheel.style.transform='rotate('+deg+'deg)';document.getElementById('result').textContent=prizes[i];document.getElementById('msg').style.display='block';let b=document.getElementById('spin');b.disabled=true;b.textContent='হয়ে গেছে'}
 let saved=localStorage.getItem('mahnoor_offer_i');
